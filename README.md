@@ -1,0 +1,19 @@
+# Postiz, AJELI modifications
+
+This repository publishes the source of the changes AJELI makes to [Postiz](https://github.com/gitroomhq/postiz-app) (AGPL-3.0), as required by the AGPL for software offered over a network. AJELI runs this modified Postiz at https://social.ajeli.com.
+
+Base: `ghcr.io/gitroomhq/postiz-app:v2.26.1`, unmodified except for the files below.
+
+## Changes
+
+`youtube-autorisations.sh`: the YouTube connector only requests the OAuth scopes it uses. It removes `https://www.googleapis.com/auth/youtube`, `youtube.force-ssl` and `youtubepartner` from the fixed scope list of `youtube.provider.js` (backend and orchestrator builds). The connector keeps `userinfo.profile`, `userinfo.email`, `youtube.readonly`, `youtube.upload` and `yt-analytics.readonly`, which cover every call it makes: `userinfo.get`, `channels.list`, `videos.insert`, `thumbnails.set`, `videos.list` and YouTube Analytics `reports.query`.
+
+`Dockerfile`: builds the image from the official one and applies the change. The build fails if the expected code is not found, so a Postiz update never ships without the change being reviewed.
+
+```sh
+docker build --build-arg POSTIZ_VERSION=v2.26.1 -t postiz-app:v2.26.1-ajeli1 .
+```
+
+## License
+
+AGPL-3.0, same as Postiz. Contact: alfred@ajeli.com.
