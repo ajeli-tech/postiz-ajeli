@@ -2,7 +2,7 @@
 
 This repository publishes the source of the changes AJELI makes to [Postiz](https://github.com/gitroomhq/postiz-app) (AGPL-3.0), as required by the AGPL for software offered over a network. AJELI runs this modified Postiz at https://social.ajeli.com.
 
-Base: `ghcr.io/gitroomhq/postiz-app:v2.26.4`, unmodified except for the files below.
+Base: `ghcr.io/gitroomhq/postiz-app:v2.30.0`, unmodified except for the files below.
 
 ## Changes
 
@@ -13,7 +13,7 @@ Base: `ghcr.io/gitroomhq/postiz-app:v2.26.4`, unmodified except for the files be
 `Dockerfile`: builds the image from the official one and applies the changes. The build fails if the expected code is not found, so a Postiz update never ships without the change being reviewed.
 
 ```sh
-docker build --build-arg POSTIZ_VERSION=v2.26.4 -t postiz-app:v2.26.4-ajeli2 .
+docker build --build-arg POSTIZ_VERSION=v2.30.0 -t postiz-app:v2.30.0-ajeli2 .
 ```
 
 ## License
